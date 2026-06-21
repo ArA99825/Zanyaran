@@ -1,0 +1,213 @@
+/* ==============================
+   تنظیمات پایه
+============================== */
+body {
+  margin: 0;
+  font-family: 'Vazirmatn', sans-serif;
+  background: linear-gradient(135deg, #0b0c10, #1f2833, #45a29e);
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ==============================
+   پس‌زمینه سایبری متحرک
+============================== */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 20% 20%, rgba(0,255,255,0.05), transparent 40%),
+              radial-gradient(circle at 80% 80%, rgba(255,0,255,0.05), transparent 40%);
+  animation: moveBackground 20s linear infinite;
+  z-index: -2;
+}
+
+@keyframes moveBackground {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==============================
+   شبکه دیجیتال کناری
+============================== */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0,255,255,0.03),
+    rgba(0,255,255,0.03) 1px,
+    transparent 1px,
+    transparent 20px
+  ), repeating-linear-gradient(
+    0deg,
+    rgba(255,0,255,0.03),
+    rgba(255,0,255,0.03) 1px,
+    transparent 1px,
+    transparent 20px
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ==============================
+   مرکز سایت و کارت‌ها
+============================== */
+.container {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 40px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(18px);
+  border-radius: 25px;
+  border: 1px solid rgba(0,255,255,0.2);
+  box-shadow: 0 0 40px rgba(0,255,255,0.3);
+  transition: 0.5s ease;
+}
+
+.card {
+  background: rgba(0,0,0,0.2);
+  border-radius: 20px;
+  padding: 30px;
+  margin: 25px 0;
+  box-shadow: 0 0 20px rgba(0,255,255,0.2);
+  transition: 0.5s ease, transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03) rotateZ(-1deg);
+  box-shadow: 0 0 40px rgba(0,255,255,0.5);
+}
+
+/* ==============================
+   عناوین و متن
+============================== */
+h1, h2 {
+  text-align: center;
+  text-shadow: 0 0 15px rgba(0,255,255,0.7), 0 0 25px rgba(255,0,255,0.5);
+}
+
+p, li {
+  line-height: 1.7;
+}
+
+/* ==============================
+   منو ناوبری
+============================== */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+nav a {
+  color: #00ffff;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+nav a:hover {
+  background: rgba(0,255,255,0.2);
+  transform: scale(1.1);
+  text-shadow: 0 0 8px #00ffff;
+}
+
+/* ==============================
+   فوتر
+============================== */
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  background: rgba(0,0,0,0.3);
+  border-top: 1px solid rgba(0,255,255,0.3);
+  margin-top: 50px;
+  backdrop-filter: blur(12px);
+  color: #00ffff;
+}
+
+/* ==============================
+   ریسپانسیو موبایل
+============================== */
+@media (max-width: 768px) {
+  .container {
+    padding: 25px;
+    margin: 40px 20px;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}/* وسط چین کردن کل محتوا */
+body {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Accordion container */
+.accordion {
+  width: 90%;
+  max-width: 1000px;
+  margin: 20px 0;
+}
+
+/* دکمه Accordion */
+.accordion-button {
+  background: rgba(0,255,255,0.1);
+  color: #00ffff;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  outline: none;
+  text-align: right;
+  font-size: 18px;
+  transition: 0.4s;
+  border-radius: 12px;
+  margin-bottom: 5px;
+}
+
+.accordion-button:hover {
+  background: rgba(0,255,255,0.25);
+  transform: scale(1.02);
+}
+
+/* محتوای Accordion */
+.accordion-content {
+  background-color: rgba(255,255,255,0.05);
+  color: #fff;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  padding: 0 18px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: inset 0 0 10px rgba(0,255,255,0.2);
+}
+
+.accordion-content p {
+  padding: 15px 0;
+  line-height: 1.7;
+}
+
+/* باز شدن */
+.accordion-active .accordion-content {
+  max-height: 500px; /* ارتفاع کافی برای متن طولانی */
+  padding: 15px 18px;
+}
